@@ -479,6 +479,7 @@ static void op_extract_jpeg_params(const unsigned char *_buf,size_t _buf_sz,
       int    marker;
       while(offs<_buf_sz&&_buf[offs]!=0xFF)offs++;
       while(offs<_buf_sz&&_buf[offs]==0xFF)offs++;
+      if(offs>=_buf_sz)break;
       marker=_buf[offs];
       offs++;
       /*If we hit EOI* (end of image), or another SOI* (start of image),
